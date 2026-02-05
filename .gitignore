@@ -1,0 +1,74 @@
+# Terraform State Files
+*.tfstate
+*.tfstate.*
+*.tfstate.backup
+terraform.tfstate
+terraform.tfstate.backup
+crash.log
+crash.*.log
+override.tf
+override.tf.json
+*_override.tf
+*_override.tf.json
+
+# Terraform Lock & Backend
+.terraform.lock.hcl
+.terraformrc
+terraform.rc
+backend.tfvars
+
+# Terraform Directories
+.terraform/
+.terraform.d/
+tf/
+tfplan/
+tfoutput/
+
+# IDEs
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+Thumbs.db
+
+# Logs
+*.log
+*.logs
+debug.log
+
+# Environment Variables
+.env
+.env.local
+.env.*.local
+*.tfvars
+!example.tfvars
+!*.example.tfvars
+
+# OS Files
+.DS_Store
+Thumbs.db
+*.tmp
+*.bak
+
+# Build Artifacts
+dist/
+build/
+out/
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+
+# Node (for any tooling)
+node_modules/
+package-lock.json
+yarn.lock
+
+# IDE workspace files
+.vscode/settings.json
+.vscode/launch.json
