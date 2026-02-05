@@ -84,14 +84,14 @@
 
 ### Networking Module Implementation
 
-- [ ] T026 Create `terraform/modules/networking/main.tf` with azurerm_virtual_network, azurerm_subnet, azurerm_network_security_group resources (~120 lines)
-- [ ] T027 [P] Create `terraform/modules/networking/variables.tf` with 12 module inputs (vnet_name, vnet_address_space, subnet CIDRs, NSG names, environment, tags)
-- [ ] T028 [P] Create `terraform/modules/networking/outputs.tf` with 11 outputs (vnet_id, subnet IDs, NSG IDs) per contracts
-- [ ] T029 [P] Create `terraform/modules/networking/locals.tf` with NSG security rules definitions, deny-inbound-all default rules, allow-specific rules for SSH/RDP
+- [x] T026 Create `terraform/modules/networking/main.tf` with azurerm_virtual_network, azurerm_subnet, azurerm_network_security_group resources (~120 lines)
+- [x] T027 [P] Create `terraform/modules/networking/variables.tf` with 12 module inputs (vnet_name, vnet_address_space, subnet CIDRs, NSG names, environment, tags)
+- [x] T028 [P] Create `terraform/modules/networking/outputs.tf` with 11 outputs (vnet_id, subnet IDs, NSG IDs) per contracts
+- [x] T029 [P] Create `terraform/modules/networking/locals.tf` with NSG security rules definitions, deny-inbound-all default rules, allow-specific rules for SSH/RDP
 
 ### NSG Rule Implementation
 
-- [ ] T030 [P] [US1] Implement Primary NSG rules in `terraform/modules/networking/main.tf`:
+- [x] T030 [P] [US1] Implement Primary NSG rules in `terraform/modules/networking/main.tf`:
   - Deny all inbound (implicit default)
   - Allow SSH (22) from admin subnet
   - Allow RDP (3389) from admin subnet
@@ -99,15 +99,15 @@
   - Allow DNS (53) outbound for name resolution
   - Document each rule's purpose
 
-- [ ] T031 [P] [US1] Implement Bastion NSG rules in `terraform/modules/networking/main.tf`:
+- [x] T031 [P] [US1] Implement Bastion NSG rules in `terraform/modules/networking/main.tf`:
   - Allow HTTPS (443) inbound from 0.0.0.0/0 (Internet)
   - Allow SSH (22) outbound to compute subnet
   - Allow RDP (3389) outbound to compute subnet
 
 ### NAT Gateway & Public IP
 
-- [ ] T032 [P] [US1] Create azurerm_public_ip for NAT Gateway in `terraform/modules/networking/main.tf` with Standard SKU and Static allocation
-- [ ] T033 [US1] Create azurerm_nat_gateway in `terraform/modules/networking/main.tf` for outbound connectivity on primary subnet
+- [x] T032 [P] [US1] Create azurerm_public_ip for NAT Gateway in `terraform/modules/networking/main.tf` with Standard SKU and Static allocation
+- [x] T033 [US1] Create azurerm_nat_gateway in `terraform/modules/networking/main.tf` for outbound connectivity on primary subnet
 
 ### Validation & Testing
 
@@ -133,39 +133,39 @@
 
 ### Compute Module Implementation
 
-- [ ] T040 Create `terraform/modules/compute/main.tf` with azurerm_network_interface, azurerm_virtual_machine, azurerm_managed_disk, azurerm_user_assigned_identity resources (~150 lines)
-- [ ] T041 [P] Create `terraform/modules/compute/variables.tf` with 17 module inputs (vm_name, vm_size, subnet_id, nsg_id, admin credentials, disk sizing, OS image, environment, tags)
-- [ ] T042 [P] Create `terraform/modules/compute/outputs.tf` with 10 outputs (vm_id, private IP, public IP, disk IDs, managed identity ID/principal_id)
-- [ ] T043 [P] Create `terraform/modules/compute/locals.tf` with VM sizing defaults, OS image selection logic
+- [x] T040 Create `terraform/modules/compute/main.tf` with azurerm_network_interface, azurerm_virtual_machine, azurerm_managed_disk, azurerm_user_assigned_identity resources (~150 lines)
+- [x] T041 [P] Create `terraform/modules/compute/variables.tf` with 17 module inputs (vm_name, vm_size, subnet_id, nsg_id, admin credentials, disk sizing, OS image, environment, tags)
+- [x] T042 [P] Create `terraform/modules/compute/outputs.tf` with 10 outputs (vm_id, private IP, public IP, disk IDs, managed identity ID/principal_id)
+- [x] T043 [P] Create `terraform/modules/compute/locals.tf` with VM sizing defaults, OS image selection logic
 
 ### Network Interface & VM Core Resources
 
-- [ ] T044 [P] [US2] Create azurerm_network_interface in `terraform/modules/compute/main.tf` attaching to primary subnet from networking module (depends on subnet_id input)
-- [ ] T045 [P] [US2] Create azurerm_virtual_machine in `terraform/modules/compute/main.tf` with:
+- [x] T044 [P] [US2] Create azurerm_network_interface in `terraform/modules/compute/main.tf` attaching to primary subnet from networking module (depends on subnet_id input)
+- [x] T045 [P] [US2] Create azurerm_virtual_machine in `terraform/modules/compute/main.tf` with:
   - Configurable size (default: Standard_B2s per research findings)
   - OS profile with admin_username, admin_password (from variables, NOT hardcoded)
   - Storage image reference with publisher/offer/sku/version (default: Ubuntu 20.04 LTS per spec)
   - Document why VM size selection matters for cost
 
-- [ ] T046 [P] [US2] Create azurerm_managed_disk for OS disk in `terraform/modules/compute/main.tf` with:
+- [x] T046 [P] [US2] Create azurerm_managed_disk for OS disk in `terraform/modules/compute/main.tf` with:
   - Configurable size (default: 30 GB)
   - Storage account type (default: Standard_LRS per research)
   - Encryption at rest (Azure default)
   - Tag with Purpose: os-disk
 
-- [ ] T047 [P] [US2] Create 2x azurerm_managed_disk for data disks in `terraform/modules/compute/main.tf`:
+- [x] T047 [P] [US2] Create 2x azurerm_managed_disk for data disks in `terraform/modules/compute/main.tf`:
   - Data Disk 1: Default 100 GB, Standard_LRS (tagged Purpose: data-disk-1)
   - Data Disk 2: Default 100 GB, Standard_LRS (tagged Purpose: data-disk-2)
 
 ### Managed Identity (for Azure Service Access)
 
-- [ ] T048 [US2] Create azurerm_user_assigned_identity in `terraform/modules/compute/main.tf` for VM authentication to Azure services (e.g., storage account access)
-- [ ] T049 [US2] Create azurerm_role_assignment in `terraform/modules/compute/main.tf` granting managed identity Storage Blob Data Contributor role on logs storage account (requires storage_account_id input from root module)
+- [x] T048 [US2] Create azurerm_user_assigned_identity in `terraform/modules/compute/main.tf` for VM authentication to Azure services (e.g., storage account access)
+- [x] T049 [US2] Create azurerm_role_assignment in `terraform/modules/compute/main.tf` granting managed identity Storage Blob Data Contributor role on logs storage account (requires storage_account_id input from root module)
 
 ### Tagging & Outputs
 
-- [ ] T050 [P] [US2] Apply tags to all compute resources in `terraform/modules/compute/main.tf` including mandatory tags (Environment, Project, CostCenter, ManagedBy) plus custom tags (ResourceType: VirtualMachine, Purpose: compute-workload)
-- [ ] T051 [US2] Export outputs: vm_id, vm_name, vm_size, vm_private_ip, nic_id, os_disk_id, data_disk_ids list, managed_identity_principal_id (for RBAC assignments in root module)
+- [x] T050 [P] [US2] Apply tags to all compute resources in `terraform/modules/compute/main.tf` including mandatory tags (Environment, Project, CostCenter, ManagedBy) plus custom tags (ResourceType: VirtualMachine, Purpose: compute-workload)
+- [x] T051 [US2] Export outputs: vm_id, vm_name, vm_size, vm_private_ip, nic_id, os_disk_id, data_disk_ids list, managed_identity_principal_id (for RBAC assignments in root module)
 
 ### Validation & Testing
 
@@ -193,19 +193,19 @@
 
 ### Bastion Module Implementation
 
-- [ ] T060 Create `terraform/modules/bastion/main.tf` with azurerm_subnet (AzureBastionSubnet), azurerm_bastion_host, azurerm_public_ip resources (~100 lines)
-- [ ] T061 [P] Create `terraform/modules/bastion/variables.tf` with 7 module inputs (bastion_name, bastion_sku, bastion_subnet_id, public_ip_name, environment, tags)
-- [ ] T062 [P] Create `terraform/modules/bastion/outputs.tf` with 5 outputs (bastion_host_id, bastion_public_ip_id, bastion_public_ip_address, bastion_sku)
-- [ ] T063 [P] Create `terraform/modules/bastion/locals.tf` with Bastion configuration defaults, Azure-specific naming constraints
+- [x] T060 Create `terraform/modules/bastion/main.tf` with azurerm_subnet (AzureBastionSubnet), azurerm_bastion_host, azurerm_public_ip resources (~100 lines)
+- [x] T061 [P] Create `terraform/modules/bastion/variables.tf` with 7 module inputs (bastion_name, bastion_sku, bastion_subnet_id, public_ip_name, environment, tags)
+- [x] T062 [P] Create `terraform/modules/bastion/outputs.tf` with 5 outputs (bastion_host_id, bastion_public_ip_id, bastion_public_ip_address, bastion_sku)
+- [x] T063 [P] Create `terraform/modules/bastion/locals.tf` with Bastion configuration defaults, Azure-specific naming constraints
 
 ### Bastion Subnet & Security
 
-- [ ] T064 [P] [US3] Create azurerm_subnet named "AzureBastionSubnet" in `terraform/modules/bastion/main.tf`:
+- [x] T064 [P] [US3] Create azurerm_subnet named "AzureBastionSubnet" in `terraform/modules/bastion/main.tf`:
   - **CRITICAL**: Subnet name must be exactly "AzureBastionSubnet" (Azure requirement)
   - Address prefix: 10.0.2.0/26 (provides 62 usable addresses, sufficient for Bastion)
   - Attached to VNet from networking module (via vnet_id input)
 
-- [ ] T065 [P] [US3] Create azurerm_network_security_group for Bastion NSG in `terraform/modules/bastion/main.tf` with:
+- [x] T065 [P] [US3] Create azurerm_network_security_group for Bastion NSG in `terraform/modules/bastion/main.tf` with:
   - Rule 1: Allow HTTPS (443) inbound from 0.0.0.0/0 (Internet) - users connect via browser
   - Rule 2: Allow SSH (22) outbound to compute subnet CIDR (e.g., 10.0.1.0/24) - Bastion accesses VMs
   - Rule 3: Allow RDP (3389) outbound to compute subnet CIDR - for Windows VMs
@@ -213,12 +213,12 @@
 
 ### Bastion Host Deployment
 
-- [ ] T066 [P] [US3] Create azurerm_public_ip for Bastion host in `terraform/modules/bastion/main.tf`:
+- [x] T066 [P] [US3] Create azurerm_public_ip for Bastion host in `terraform/modules/bastion/main.tf`:
   - SKU: Standard (required for Bastion)
   - Allocation: Static
   - Tag with Purpose: bastion-public-ip
 
-- [ ] T067 [US3] Create azurerm_bastion_host in `terraform/modules/bastion/main.tf`:
+- [x] T067 [US3] Create azurerm_bastion_host in `terraform/modules/bastion/main.tf`:
   - SKU: Standard (per spec; Basic alternative for cost-sensitive)
   - Attached to AzureBastionSubnet (depends on T064)
   - Attached to public IP (depends on T066)
@@ -248,14 +248,14 @@
 
 ### Storage Module Implementation
 
-- [ ] T076 Create `terraform/modules/storage/main.tf` with azurerm_storage_account, azurerm_storage_container resources for diagnostics and logs (~90 lines)
-- [ ] T077 [P] Create `terraform/modules/storage/variables.tf` with 6 module inputs (storage_account_base_name, account_tier, account_replication_type, environment, tags)
-- [ ] T078 [P] Create `terraform/modules/storage/outputs.tf` with 8 outputs (storage account IDs, names, endpoints, connection strings)
-- [ ] T079 [P] Create `terraform/modules/storage/locals.tf` with storage naming patterns using random suffix for global uniqueness
+- [x] T076 Create `terraform/modules/storage/main.tf` with azurerm_storage_account, azurerm_storage_container resources for diagnostics and logs (~90 lines)
+- [x] T077 [P] Create `terraform/modules/storage/variables.tf` with 6 module inputs (storage_account_base_name, account_tier, account_replication_type, environment, tags)
+- [x] T078 [P] Create `terraform/modules/storage/outputs.tf` with 8 outputs (storage account IDs, names, endpoints, connection strings)
+- [x] T079 [P] Create `terraform/modules/storage/locals.tf` with storage naming patterns using random suffix for global uniqueness
 
 ### Diagnostics Storage Account
 
-- [ ] T080 [P] [US4] Create azurerm_storage_account for diagnostics in `terraform/modules/storage/main.tf`:
+- [x] T080 [P] [US4] Create azurerm_storage_account for diagnostics in `terraform/modules/storage/main.tf`:
   - Account tier: Standard (per research findings; adequate for logs)
   - Replication type: LRS locally-redundant storage (per spec; cost-optimized)
   - https_traffic_only_enabled: true (security requirement per Constitution Principle IV)
@@ -263,7 +263,7 @@
   - Name pattern: saterraformdevdiag{random_suffix} (globally unique)
   - Tag with Purpose: diagnostics, for cost tracking
 
-- [ ] T081 [P] [US4] Create storage containers within diagnostics account in `terraform/modules/storage/main.tf`:
+- [x] T081 [P] [US4] Create storage containers within diagnostics account in `terraform/modules/storage/main.tf`:
   - Container 1: wadlogs (Windows Azure Diagnostic logs)
   - Container 2: wadmetrics (VM performance metrics)
   - Container 3: vmlogs (custom VM diagnostic logs)
@@ -271,7 +271,7 @@
 
 ### Logs Storage Account
 
-- [ ] T082 [P] [US4] Create azurerm_storage_account for application logs in `terraform/modules/storage/main.tf`:
+- [x] T082 [P] [US4] Create azurerm_storage_account for application logs in `terraform/modules/storage/main.tf`:
   - Account tier: Standard
   - Replication type: LRS
   - https_traffic_only_enabled: true
@@ -279,19 +279,19 @@
   - Name pattern: saterraformdevlogs{random_suffix}
   - Tag with Purpose: application-logs
 
-- [ ] T083 [P] [US4] Create storage containers within logs account in `terraform/modules/storage/main.tf`:
+- [x] T083 [P] [US4] Create storage containers within logs account in `terraform/modules/storage/main.tf`:
   - Container 1: application-logs (application output, errors, traces)
   - Container 2: audit-logs (security events, configuration changes)
   - Access level: Private
 
 ### Encryption & Security
 
-- [ ] T084 [P] [US4] Verify encryption at rest (Azure default in Provider 3.80+) for both storage accounts in `terraform/modules/storage/main.tf` - no additional configuration needed but document in outputs
+- [x] T084 [P] [US4] Verify encryption at rest (Azure default in Provider 3.80+) for both storage accounts in `terraform/modules/storage/main.tf` - no additional configuration needed but document in outputs
 
 ### Tagging & Outputs
 
-- [ ] T085 [P] [US4] Apply mandatory tags to all storage resources (Environment, Project, CostCenter, ManagedBy=terraform) plus custom Purpose tag
-- [ ] T086 [US4] Export outputs: Both storage account IDs, names, blob endpoints, connection strings (non-sensitive for monitoring)
+- [x] T085 [P] [US4] Apply mandatory tags to all storage resources (Environment, Project, CostCenter, ManagedBy=terraform) plus custom Purpose tag
+- [x] T086 [US4] Export outputs: Both storage account IDs, names, blob endpoints, connection strings (non-sensitive for monitoring)
 
 ### Validation & Testing
 
