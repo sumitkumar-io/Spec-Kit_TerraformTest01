@@ -1,8 +1,8 @@
 # Azure Resource Group
 resource "azurerm_resource_group" "main" {
-  name       = local.resource_group_name
-  location   = var.azure_region
-  tags       = local.common_tags
+  name     = local.resource_group_name
+  location = var.azure_region
+  tags     = local.common_tags
 }
 
 # Module: Networking (VNet, Subnets, NSGs, NAT Gateway)
@@ -38,21 +38,21 @@ module "compute" {
   resource_group_name = azurerm_resource_group.main.name
   location            = azurerm_resource_group.main.location
 
-  vm_name             = local.vm_name
-  vm_size             = var.vm_size
-  subnet_id           = module.networking.primary_subnet_id
-  primary_nsg_id      = module.networking.primary_nsg_id
-  vm_admin_username   = var.vm_admin_username
-  vm_admin_password   = var.vm_admin_password
+  vm_name           = local.vm_name
+  vm_size           = var.vm_size
+  subnet_id         = module.networking.primary_subnet_id
+  primary_nsg_id    = module.networking.primary_nsg_id
+  vm_admin_username = var.vm_admin_username
+  vm_admin_password = var.vm_admin_password
 
   vm_image_publisher = var.vm_image_publisher
   vm_image_offer     = var.vm_image_offer
   vm_image_sku       = var.vm_image_sku
   vm_image_version   = var.vm_image_version
 
-  os_disk_size_gb    = var.vm_os_disk_size_gb
-  data_disk_size_gb  = var.vm_data_disk_size_gb
-  data_disk_count    = var.vm_data_disk_count
+  os_disk_size_gb   = var.vm_os_disk_size_gb
+  data_disk_size_gb = var.vm_data_disk_size_gb
+  data_disk_count   = var.vm_data_disk_count
 
   # For managed identity RBAC to storage accounts
   logs_storage_account_id = module.storage.logs_storage_account_id
@@ -75,11 +75,11 @@ module "bastion" {
   resource_group_name = azurerm_resource_group.main.name
   location            = azurerm_resource_group.main.location
 
-  bastion_name       = local.bastion_name
-  bastion_sku        = var.bastion_sku
-  bastion_subnet_id  = module.networking.bastion_subnet_id
-  bastion_public_ip  = local.bastion_public_ip
-  vnet_id            = module.networking.vnet_id
+  bastion_name      = local.bastion_name
+  bastion_sku       = var.bastion_sku
+  bastion_subnet_id = module.networking.bastion_subnet_id
+  bastion_public_ip = local.bastion_public_ip
+  vnet_id           = module.networking.vnet_id
 
   tags = merge(
     local.common_tags,
@@ -99,10 +99,10 @@ module "storage" {
   resource_group_name = azurerm_resource_group.main.name
   location            = azurerm_resource_group.main.location
 
-  storage_account_tier             = var.storage_account_tier
-  storage_account_replication_type = var.storage_account_replication_type
-  storage_account_https_only       = var.storage_account_https_only
-  storage_account_min_tls_version  = var.storage_account_min_tls_version
+  account_tier                 = var.storage_account_tier
+  account_replication_type     = var.storage_account_replication_type
+  storage_account_https_only   = var.storage_account_https_only
+  storage_account_min_tls_version = var.storage_account_min_tls_version
 
   environment  = var.environment
   project_name = var.project_name

@@ -60,9 +60,9 @@ resource "azurerm_network_interface_security_group_association" "vm" {
 
 # OS Disk
 resource "azurerm_managed_disk" "os" {
-  name                = "disk-os-${local.naming_prefix}"
-  location            = var.location
-  resource_group_name = var.resource_group_name
+  name                 = "disk-os-${local.naming_prefix}"
+  location             = var.location
+  resource_group_name  = var.resource_group_name
   storage_account_type = "Standard_LRS"
   create_option        = "Empty"
   disk_size_gb         = var.os_disk_size_gb
@@ -79,10 +79,10 @@ resource "azurerm_managed_disk" "os" {
 
 # Data Disks
 resource "azurerm_managed_disk" "data" {
-  count               = var.data_disk_count
-  name                = "disk-data-${local.naming_prefix}-${count.index + 1}"
-  location            = var.location
-  resource_group_name = var.resource_group_name
+  count                = var.data_disk_count
+  name                 = "disk-data-${local.naming_prefix}-${count.index + 1}"
+  location             = var.location
+  resource_group_name  = var.resource_group_name
   storage_account_type = "Standard_LRS"
   create_option        = "Empty"
   disk_size_gb         = var.data_disk_size_gb
@@ -168,7 +168,7 @@ resource "azurerm_virtual_machine_data_disk_attachment" "data" {
 # Role Assignment: Managed Identity -> Storage Account (Logs) access
 # This allows the VM to authenticate to Azure services using managed identity
 resource "azurerm_role_assignment" "vm_storage_logs_access" {
-  scope              = var.logs_storage_account_id
+  scope                = var.logs_storage_account_id
   role_definition_name = "Storage Blob Data Contributor"
-  principal_id       = azurerm_user_assigned_identity.vm.principal_id
+  principal_id         = azurerm_user_assigned_identity.vm.principal_id
 }

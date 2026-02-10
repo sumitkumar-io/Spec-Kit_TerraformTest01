@@ -36,8 +36,8 @@ resource "azurerm_storage_account" "diagnostics" {
 
   # Enable versioning for state backup
   blob_properties {
-    versioning_enabled       = true
-    change_feed_enabled      = true
+    versioning_enabled            = true
+    change_feed_enabled           = true
     change_feed_retention_in_days = 7
   }
 
@@ -53,9 +53,9 @@ resource "azurerm_storage_account" "diagnostics" {
 # Storage containers for diagnostics
 resource "azurerm_storage_container" "diagnostics" {
   for_each = toset([
-    "wadlogs",        # Windows Azure Diagnostic logs
-    "wadmetrics",     # VM performance metrics
-    "vmlogs"          # Custom VM diagnostic logs
+    "wadlogs",    # Windows Azure Diagnostic logs
+    "wadmetrics", # VM performance metrics
+    "vmlogs"      # Custom VM diagnostic logs
   ])
 
   name                  = each.value
@@ -77,8 +77,8 @@ resource "azurerm_storage_account" "logs" {
 
   # Enable versioning
   blob_properties {
-    versioning_enabled       = true
-    change_feed_enabled      = true
+    versioning_enabled            = true
+    change_feed_enabled           = true
     change_feed_retention_in_days = 7
   }
 
@@ -94,8 +94,8 @@ resource "azurerm_storage_account" "logs" {
 # Storage containers for application logs
 resource "azurerm_storage_container" "logs" {
   for_each = toset([
-    "application-logs",  # Application output, errors, traces
-    "audit-logs"         # Security events, configuration changes
+    "application-logs", # Application output, errors, traces
+    "audit-logs"        # Security events, configuration changes
   ])
 
   name                  = each.value

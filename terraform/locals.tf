@@ -32,6 +32,6 @@ locals {
   storage_account_logs_name        = "sa${replace(local.naming_prefix, "-", "")}logs"
 
   # Bastion configuration
-  bastion_name       = "bastion-${local.naming_prefix}"
-  bastion_public_ip  = "pip-bastion-${local.naming_prefix}"
+  bastion_name      = "bastion-${local.naming_prefix}"
+  bastion_public_ip = "pip-bastion-${local.naming_prefix}"
 }

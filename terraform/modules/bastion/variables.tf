@@ -54,7 +54,3 @@ variable "project_name" {
   type        = string
   default     = "terraform"
 }
-
-locals {
-  naming_prefix = "${var.project_name}-${var.environment}"
-}
